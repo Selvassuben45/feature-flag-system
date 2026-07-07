@@ -23,8 +23,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:3000",
-      "https://feature-flag-system.vercel.app",
-    ],
+https://feature-flag-systems.netlify.app/    ],
     credentials: true,
   })
 );
