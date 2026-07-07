@@ -5,12 +5,14 @@ import Swal from "sweetalert2";
 import { getOrganizations } from "../services/organizationService";
 import { signup } from "../services/authService";
 import { validateSignup } from "../utils/validations";
-
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 function Signup() {
   const navigate = useNavigate();
 
   const [organizations, setOrganizations] = useState([]);
-
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
     organizationId: "",
     name: "",
@@ -199,9 +201,10 @@ function Signup() {
 
                 <div className="mb-3">
                   <label className="form-label">Password</label>
+                      <div className="position-relative">
 
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
@@ -211,7 +214,20 @@ function Signup() {
                       errors.password ? "is-invalid" : ""
                     }`}
                   />
-
+                  <span
+                    onClick={() => setShowPassword(!showPassword)}
+                    style={{
+                      position: "absolute",
+                      right: "15px",
+                      top: "50%",
+                      transform: "translateY(-50%)",
+                      cursor: "pointer",
+                      color: "#6c757d",
+                    }}
+                  >
+                    <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} />
+                  </span>
+                  </div>
                   <div className="invalid-feedback">{errors.password}</div>
                 </div>
 
@@ -219,9 +235,10 @@ function Signup() {
 
                 <div className="mb-4">
                   <label className="form-label">Confirm Password</label>
+                    <div className="position-relative">
 
                   <input
-                    type="password"
+                    type={showConfirmPassword ? "text" : "password"}
                     name="confirmPassword"
                     value={formData.confirmPassword}
                     onChange={handleChange}
@@ -231,7 +248,22 @@ function Signup() {
                       errors.confirmPassword ? "is-invalid" : ""
                     }`}
                   />
-
+                  <span
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    style={{
+                      position: "absolute",
+                      right: "15px",
+                      top: "50%",
+                      transform: "translateY(-50%)",
+                      cursor: "pointer",
+                      color: "#6c757d",
+                    }}
+                  >
+                    <FontAwesomeIcon
+                      icon={showConfirmPassword ? faEyeSlash : faEye}
+                    />
+                  </span>
+                  </div>
                   <div className="invalid-feedback">
                     {errors.confirmPassword}
                   </div>
