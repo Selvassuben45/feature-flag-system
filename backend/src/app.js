@@ -23,7 +23,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:3000",
-https://feature-flag-systems.netlify.app/    ],
+"https://feature-flag-systems.netlify.app/"    ],
     credentials: true,
   })
 );
