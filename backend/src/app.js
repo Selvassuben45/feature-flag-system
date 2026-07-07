@@ -29,7 +29,6 @@ app.use(
     credentials: true,
   })
 );
-app.options("*", cors());
 // Add basic security-related HTTP headers
 app.use(helmet({crossOriginResourcePolicy:false,}));
 
