@@ -19,8 +19,15 @@ const app = express();
 app.use(express.json());
 
 // Enable Cross-Origin Resource Sharing
-app.use(cors());
-
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",
+      "https://feature-flag-system.vercel.app",
+    ],
+    credentials: true,
+  })
+);
 // Add basic security-related HTTP headers
 app.use(helmet());
 
