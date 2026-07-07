@@ -14,24 +14,46 @@ const app = express();
 |--------------------------------------------------------------------------
 | These middlewares run before every request.
 */
-
 // Parse incoming JSON request bodies
 app.use(express.json());
 
 // Enable Cross-Origin Resource Sharing
-app.use(
-  cors({
-    origin: [
-      "http://localhost:3000",
-"https://feature-flag-systems.netlify.app/"    ],
-      methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true,
-  })
-);
+const allowedOrigins = [
+  "https://feature-flag-systems.netlify.app",
+  "http://localhost:3000",
+];
+const corsOptions = {
+  origin: function (origin, callback) {
+
+    // Allow requests like Postman, server-to-server requests
+    if (!origin) {
+      return callback(null, true);
+    }
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(
+      new Error("Not allowed by CORS")
+    );
+  },
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS",
+  ],
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+  ],
+  credentials: true,
+};
+// Enable CORS FIRST
+app.use(cors(corsOptions));
 // Add basic security-related HTTP headers
 app.use(helmet({crossOriginResourcePolicy:false,}));
-
 // Log every incoming HTTP request in the terminal
 app.use(morgan("dev"));
 /*
