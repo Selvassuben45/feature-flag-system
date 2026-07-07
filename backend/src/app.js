@@ -30,7 +30,7 @@ app.use(
   })
 );
 // Add basic security-related HTTP headers
-app.use(helmet());
+app.use(helmet({crossOriginResourcePolicy:false,}));
 
 // Log every incoming HTTP request in the terminal
 app.use(morgan("dev"));
